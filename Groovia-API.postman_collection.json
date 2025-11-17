@@ -1,0 +1,481 @@
+{
+  "info": {
+    "name": "Groovia API - SocialDance",
+    "description": "Colección de endpoints para probar la API REST de Groovia (SocialDance)\n\nBase URL: http://localhost:3000/api\n\nEndpoints disponibles:\n- Usuarios (Users)\n- Academias (Academies)\n- Clases (Classes)\n- Eventos (Events)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Obtener todos los usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            },
+            "description": "Obtiene la lista completa de usuarios registrados en la plataforma"
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "USER_ID_HERE",
+                  "description": "ID del usuario"
+                }
+              ]
+            },
+            "description": "Obtiene la información de un usuario específico por su ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Crear nuevo usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Pérez\",\n  \"correo\": \"juan.perez@example.com\",\n  \"genero\": \"Masculino\",\n  \"fecha_nacimiento\": \"1990-05-15\",\n  \"pais\": \"México\",\n  \"ciudad\": \"Mérida\",\n  \"foto_perfil\": \"https://example.com/avatar.jpg\",\n  \"tipo_usuario\": \"Alumno\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            },
+            "description": "Crea un nuevo usuario en la plataforma. Campos requeridos: nombre, correo"
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Carlos\",\n  \"apellido\": \"Pérez García\",\n  \"ciudad\": \"Cancún\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "USER_ID_HERE",
+                  "description": "ID del usuario a actualizar"
+                }
+              ]
+            },
+            "description": "Actualiza la información de un usuario existente"
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/:id",
+              "host": ["{{base_url}}"],
+              "path": ["users", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "USER_ID_HERE",
+                  "description": "ID del usuario a eliminar"
+                }
+              ]
+            },
+            "description": "Elimina un usuario de la plataforma"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Academias",
+      "item": [
+        {
+          "name": "Obtener todas las academias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/academies",
+              "host": ["{{base_url}}"],
+              "path": ["academias"]
+            },
+            "description": "Obtiene la lista completa de academias registradas"
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener academia por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/academies/:id",
+              "host": ["{{base_url}}"],
+              "path": ["academias", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ACADEMY_ID_HERE",
+                  "description": "ID de la academia"
+                }
+              ]
+            },
+            "description": "Obtiene la información de una academia específica"
+          },
+          "response": []
+        },
+        {
+          "name": "Crear nueva academia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_instructor\": \"USER_ID_HERE\",\n  \"nombre\": \"Academia de Salsa Caribeña\",\n  \"ubicacion\": \"Mérida, Yucatán\",\n  \"descripcion\": \"Academia especializada en bailes tropicales y salsa\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/academies",
+              "host": ["{{base_url}}"],
+              "path": ["academias"]
+            },
+            "description": "Crea una nueva academia. Campos requeridos: nombre, id_instructor"
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar academia",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Academia de Salsa y Bachata\",\n  \"ubicacion\": \"Centro de Mérida\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/academies/:id",
+              "host": ["{{base_url}}"],
+              "path": ["academias", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ACADEMY_ID_HERE",
+                  "description": "ID de la academia a actualizar"
+                }
+              ]
+            },
+            "description": "Actualiza la información de una academia existente"
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar academia",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/academies/:id",
+              "host": ["{{base_url}}"],
+              "path": ["academias", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "ACADEMY_ID_HERE",
+                  "description": "ID de la academia a eliminar"
+                }
+              ]
+            },
+            "description": "Elimina una academia de la plataforma"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Clases",
+      "item": [
+        {
+          "name": "Obtener todas las clases",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/classes",
+              "host": ["{{base_url}}"],
+              "path": ["clases"]
+            },
+            "description": "Obtiene la lista completa de clases disponibles"
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener clase por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/classes/:id",
+              "host": ["{{base_url}}"],
+              "path": ["clases", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CLASS_ID_HERE",
+                  "description": "ID de la clase"
+                }
+              ]
+            },
+            "description": "Obtiene la información de una clase específica"
+          },
+          "response": []
+        },
+        {
+          "name": "Crear nueva clase",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_academia\": \"ACADEMY_ID_HERE\",\n  \"id_instructor\": \"USER_ID_HERE\",\n  \"nombre\": \"Salsa Intermedia\",\n  \"estilo\": \"Salsa Cubana\",\n  \"tipo\": \"Grupal\",\n  \"periodicidad\": \"Semanal\",\n  \"dia_hora\": \"Martes y Jueves 19:00\",\n  \"costo_clase\": 100,\n  \"costo_mensual\": 800,\n  \"walk_in\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/classes",
+              "host": ["{{base_url}}"],
+              "path": ["clases"]
+            },
+            "description": "Crea una nueva clase. Campos requeridos: nombre, id_academia, id_instructor"
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar clase",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Salsa Avanzada\",\n  \"dia_hora\": \"Lunes, Miércoles y Viernes 20:00\",\n  \"costo_mensual\": 1000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/classes/:id",
+              "host": ["{{base_url}}"],
+              "path": ["clases", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CLASS_ID_HERE",
+                  "description": "ID de la clase a actualizar"
+                }
+              ]
+            },
+            "description": "Actualiza la información de una clase existente"
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar clase",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/classes/:id",
+              "host": ["{{base_url}}"],
+              "path": ["clases", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "CLASS_ID_HERE",
+                  "description": "ID de la clase a eliminar"
+                }
+              ]
+            },
+            "description": "Elimina una clase de la plataforma"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Eventos",
+      "item": [
+        {
+          "name": "Obtener todos los eventos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/events",
+              "host": ["{{base_url}}"],
+              "path": ["eventos"]
+            },
+            "description": "Obtiene la lista completa de eventos disponibles"
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener evento por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/events/:id",
+              "host": ["{{base_url}}"],
+              "path": ["eventos", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "EVENT_ID_HERE",
+                  "description": "ID del evento"
+                }
+              ]
+            },
+            "description": "Obtiene la información de un evento específico"
+          },
+          "response": []
+        },
+        {
+          "name": "Crear nuevo evento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Festival de Salsa 2025\",\n  \"descripcion\": \"Gran festival de salsa con instructores internacionales\",\n  \"fecha_hora\": \"2025-12-15 18:00\",\n  \"ubicacion\": \"Plaza Grande, Mérida\",\n  \"costo\": 500,\n  \"tipo\": \"Festival\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/events",
+              "host": ["{{base_url}}"],
+              "path": ["eventos"]
+            },
+            "description": "Crea un nuevo evento. Campo requerido: nombre"
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar evento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Festival Internacional de Salsa 2025\",\n  \"costo\": 450\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/events/:id",
+              "host": ["{{base_url}}"],
+              "path": ["eventos", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "EVENT_ID_HERE",
+                  "description": "ID del evento a actualizar"
+                }
+              ]
+            },
+            "description": "Actualiza la información de un evento existente"
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar evento",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/events/:id",
+              "host": ["{{base_url}}"],
+              "path": ["eventos", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "EVENT_ID_HERE",
+                  "description": "ID del evento a eliminar"
+                }
+              ]
+            },
+            "description": "Elimina un evento de la plataforma"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
+
